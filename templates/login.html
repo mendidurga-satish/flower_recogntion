@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("https://cdn.pixabay.com/photo/2025/02/05/04/19/floral-9383226_1280.jpg") no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        /* 🔹 Go Back Button */
+        .go-back-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 0, 0, 0.8);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(255,0,0,0.7);
+        }
+        .go-back {
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+        .go-back:hover { color: #ffcccc; }
+
+        /* 🌟 Welcome Message (in body top center) */
+        .welcome-message {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 4px;
+            text-shadow:
+                0 0 5px #aaa,
+                0 0 10px #bbb,
+                0 0 15px #ccc,
+                0 0 20px #ddd,
+                0 0 30px #eee;
+        }
+
+        /* 🔹 Main Container */
+        .container {
+            display: flex;
+            width: 900px;
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.15) url("https://cdn.pixabay.com/photo/2025/02/05/04/19/floral-9383226_1280.jpg") center/cover no-repeat;
+            background-blend-mode: overlay;
+            box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6);
+        }
+
+        /* 🔹 Left Side (Login Form) */
+        .left {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+        .left h2 {
+            margin-bottom: 10px;
+            font-size: 32px;
+            text-align: center;
+            color: #7e0a0a;
+            text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 20px rgba(255,255,255,0.7);
+        }
+
+        /* 🔹 Flash Messages */
+        .flash {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .flash.danger { background: #f8d7da; color: #721c24; }
+        .flash.success { background: #d4edda; color: #155724; }
+
+        /* 🔹 Input Fields */
+        .input-box { margin-bottom: 20px; }
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .input-box input::placeholder { color: #ddd; }
+
+        /* 🔹 Button */
+        .btn {
+            background: linear-gradient(135deg, #6a5acd, #7b68ee);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #7b68ee, #6a5acd);
+            box-shadow: 0 0 15px rgba(255,255,255,0.7);
+        }
+
+        /* 🔹 Right Side Butterfly Image with Silver Glow + Blinking Light Effect */
+        .right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+        }
+
+        .right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            filter: drop-shadow(0 0 10px #999)
+                    drop-shadow(0 0 20px #bbb)
+                    drop-shadow(0 0 30px #ccc)
+                    drop-shadow(0 0 40px #ddd);
+            animation: silverBlink 3s ease-in-out infinite;
+        }
+
+        /* ✨ Blinking Silver Glow Animation */
+        @keyframes silverBlink {
+            0% {
+                filter: drop-shadow(0 0 8px #777)
+                        drop-shadow(0 0 15px #999)
+                        drop-shadow(0 0 25px #bbb)
+                        drop-shadow(0 0 35px #ccc);
+                opacity: 0.9;
+            }
+            50% {
+                filter: drop-shadow(0 0 15px #aaa)
+                        drop-shadow(0 0 30px #ccc)
+                        drop-shadow(0 0 45px #ddd)
+                        drop-shadow(0 0 60px #eee);
+                opacity: 1;
+            }
+            100% {
+                filter: drop-shadow(0 0 8px #777)
+                        drop-shadow(0 0 15px #999)
+                        drop-shadow(0 0 25px #bbb)
+                        drop-shadow(0 0 35px #ccc);
+                opacity: 0.9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🌟 Welcome Message -->
+    <div class="welcome-message">WELCOME</div>
+
+    <!-- 🔹 Go Back Button -->
+    <div class="go-back-container">
+        <button class="go-back" onclick="window.location.href='{{ url_for('go_back_login') }}'">GO BACK</button>
+    </div>
+
+    <div class="container">
+        <div class="left">
+            <h2>LOGIN</h2>
+
+            <!-- 🔹 Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, msg in messages %}
+                  {% if "login" in msg.lower() %}
+                    <div class="flash {{ category }}">{{ msg }}</div>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-box">
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-box">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button class="btn" type="submit">LOGIN NOW </button>
+            </form>
+        </div>
+
+        <div class="right">
+            <img src="static/butter-removebg-preview.png" alt="Butterfly Illustration">
+        </div>
+    </div>
+</body>
+</html>

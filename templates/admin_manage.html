@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Management</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://cdn.pixabay.com/photo/2024/05/12/09/45/ai-generated-8756511_1280.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      position: relative;
+    }
+
+    .outer-title {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 34px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 15px orange, 0 0 30px orangered;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      width: 85%;
+      max-width: 1100px;
+      height: 55vh;
+      border-radius: 20px;
+      padding: 25px 30px 60px 30px;
+      overflow-y: auto;
+      background: url('https://cdn.pixabay.com/photo/2024/05/12/09/45/ai-generated-8756511_1280.jpg') no-repeat center center;
+      background-size: cover;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+      border: 2px solid rgba(255,255,255,0.4);
+      animation: fadeIn 1s ease-in-out, rainbowBorder 6s infinite linear;
+      position: relative;
+    }
+
+    @keyframes rainbowBorder {
+      0%   { box-shadow: 0 0 25px 3px red; }
+      25%  { box-shadow: 0 0 25px 3px orange; }
+      50%  { box-shadow: 0 0 25px 3px yellow; }
+      75%  { box-shadow: 0 0 25px 3px green; }
+      100% { box-shadow: 0 0 25px 3px blue; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #6a1b9a;
+      color: white;
+    }
+
+    tr:nth-child(even) { background-color: rgba(243, 229, 245, 0.8); }
+    tr:nth-child(odd) { background-color: rgba(237, 231, 246, 0.8); }
+
+    .edit-icon {
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      background-color: #6a1b9a;
+      border-radius: 50%;
+      padding: 4px 6px;
+      display: inline-block;
+      margin-top: 5px;
+      transition: 0.3s ease;
+    }
+
+    .edit-icon:hover { background-color: #4a148c; }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.97);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      z-index: 9999;
+      width: 300px;
+      text-align: center;
+      animation: popupFade 0.3s ease-in-out;
+    }
+
+    @keyframes popupFade {
+      from { opacity: 0; transform: translate(-50%, -45%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .popup select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .popup button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #6a1b9a;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .popup button:hover { background: #4a148c; }
+
+    /* Flash messages */
+    .flash-container-left {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flash {
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      width: 250px;
+      color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      animation: fadeOut 4s forwards;
+    }
+
+    .success { background: rgba(76, 175, 80, 0.9); }
+    .danger { background: rgba(244, 67, 54, 0.9); }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .back-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(45deg, #ff9800, #f44336);
+      box-shadow: 0 0 15px rgba(255,255,255,0.6);
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="outer-title">WELCOME TO ADMIN MANAGEMENT PANEL</div>
+  <div class="flash-container-left" id="flash-container"></div>
+
+  <div class="container">
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>USERNAME</th>
+        <th>EMAIL</th>
+        <th>PASSWORD</th>
+        <th>REGISTERED TIME</th>
+        <th>PLACE</th>
+        <th>ROLE</th>
+      </tr>
+
+      {% for user in users %}
+      <tr>
+        <td>{{ user['id'] }}</td>
+        <td>{{ user['username'] }}</td>
+        <td>{{ user['email'] }}</td>
+        <td class="password-cell">
+    {% if user['role'] == 'Active' %}
+        {{ user['password'] }}
+    {% else %}
+        *****
+    {% endif %}
+</td>
+        <td>{{ user['registered_time'] }}</td>
+        <td>{{ user['locality'] }}</td>
+        <td>
+          {{ user['role'] }}
+          <br>
+          <span class="edit-icon" onclick="openPopup('{{ user['id'] }}', '{{ user['username'] }}')">&#9998;</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <a href="{{ url_for('home') }}" class="back-btn">Back to Dashboard</a>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="rolePopup">
+    <h3>Update Role</h3>
+    <p id="userLabel"></p>
+    <form method="POST" id="roleForm">
+      <input type="hidden" name="user_id" id="userIdField">
+      <select name="role" id="roleSelect">
+        <option value="Active">ACCEPT</option>
+        <option value="Inactive">REJECT</option>
+        <option value="Blocked">BLOCKED</option>
+      </select>
+      <button type="submit">SAVE</button>
+      <button type="button" onclick="closePopup()">CANCEL</button>
+    </form>
+  </div>
+
+  <script>
+  function openPopup(userId, username) {
+    document.getElementById('userIdField').value = userId;
+    document.getElementById('userLabel').innerText = "User: " + username;
+    document.getElementById('roleForm').action = `/update_role/${userId}`;
+    document.getElementById('rolePopup').style.display = 'block';
+  }
+
+  function closePopup() {
+    document.getElementById('rolePopup').style.display = 'none';
+  }
+
+  document.getElementById("roleForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const userId = document.getElementById("userIdField").value;
+    const formData = new FormData(this);
+
+    try {
+      const response = await fetch(`/update_role/${userId}`, {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.status === "success") {
+
+        // update role and password instantly in table
+        const rows = document.querySelectorAll("table tr");
+        rows.forEach(row => {
+          if (row.children[0] && row.children[0].innerText.trim() === userId) {
+
+            // update role column
+            row.children[6].innerHTML =
+              `${data.role}<br><span class='edit-icon' onclick="openPopup('${userId}', '${data.username}')">&#9998;</span>`;
+
+            // update password visibility
+            row.querySelector(".password-cell").textContent = data.password;
+          }
+        });
+
+        showFlash("Role selected successfully!", "success");
+        closePopup();
+      } else {
+        showFlash("Something went wrong!", "danger");
+      }
+    } catch (error) {
+      console.error(error);
+      showFlash("Something went wrong!", "danger");
+    }
+  });
+
+  function showFlash(message, category) {
+    const flashContainer = document.getElementById('flash-container');
+    const div = document.createElement('div');
+
+    div.classList.add('flash', category);
+    div.innerText = message;
+
+    flashContainer.appendChild(div);
+    setTimeout(() => div.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>

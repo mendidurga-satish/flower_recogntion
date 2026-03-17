@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url("https://img.freepik.com/premium-photo/floral-design-pastel-colors-background_378362-1396.jpg") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Outer Title */
+    .outer-title {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 40px;
+      font-weight: bold;
+      font-family: 'Georgia', cursive;
+      color: white;
+      text-shadow: 0 0 10px #ff0000, 0 0 20px #ffffff;
+    }
+
+    .dashboard-container {
+      width: 90%;
+      max-width: 1200px;
+      height: 600px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      background: url("https://img.freepik.com/premium-photo/floral-design-pastel-colors-background_378362-1396.jpg") no-repeat center center/cover;
+      border-radius: 15px;
+      color: #222;
+      position: relative;
+      backdrop-filter: blur(15px);
+      background-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 20px #ff0000, 0 0 30px #ffffff;
+      border: 2px solid rgba(255,255,255,0.4);
+      overflow: hidden;
+    }
+
+    /* Inner Title */
+    .inner-title {
+      position: absolute;
+      left: 40px;
+      top: 45%;
+      transform: translateY(-50%);
+      font-size: 32px;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+      color: #fff;
+      text-shadow: 
+        0 0 15px darkorange,
+        0 0 25px deeppink,
+        0 0 35px darkorange,
+        0 0 45px deeppink;
+    }
+
+    /* Button under the title */
+    .main-btn {
+      position: absolute;
+      left: 40px;
+      top: calc(45% + 50px); /* just below the title */
+      display: inline-block;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      border: 2px solid #333;
+      padding: 8px 18px;   /* smaller size */
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.8);
+      font-size: 14px;
+    }
+
+    .main-btn:hover {
+      background: #333;
+      color: #fff;
+      box-shadow: 0 0 15px #333;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 8px #00bfff, 0 0 12px #00bfff;
+    }
+
+    .nav a:hover {
+      color: #00bfff;
+      text-shadow: 0 0 15px #00bfff, 0 0 25px #00bfff;
+    }
+
+    /* Right Side Image */
+    .right-image {
+      flex: 1;
+      margin: 0;
+      padding: 0;
+    }
+
+    .right-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Outer Title -->
+  <div class="outer-title">USER DASHBOARD</div>
+
+  <div class="dashboard-container">
+    <!-- Inner Title -->
+    <div class="inner-title">FLOWER RECOGNITION USING CNN MODEL</div>
+
+    <!-- View Users Button -->
+    <a href="/user_list" class="main-btn">VIEW USERS </a>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <a href="{{ url_for('user_home') }}">HOME</a>
+      <a href="{{ url_for('user_list') }}">USER LIST</a>
+      <a href="{{ url_for('logout') }}">LOGOUT</a>
+    </div>
+
+    <!-- Right Side Image -->
+    <div class="right-image">
+      
+    </div>
+  </div>
+</body>
+</html>

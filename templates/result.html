@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        /* Full-screen background image */
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://cdn.pixabay.com/photo/2024/05/05/07/00/ai-generated-8740344_1280.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Glassy container with background image and glowing border */
+        .result-container {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1523362628745-0c100150b0d4?auto=format&fit=crop&w=800&q=60') no-repeat center center;
+            background-size: cover;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 450px;
+            max-width: 90%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(8px); /* glass effect */
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* Glowing border effect */
+        .result-container::after {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            border-radius: 22px;
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 0 20px rgba(255,255,255,0.7);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .result-container * {
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            color: white;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff;
+            margin-bottom: 25px;
+        }
+
+        .prediction-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px #000;
+            margin-bottom: 20px;
+        }
+
+        img.uploaded-image {
+            width: 300px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+
+        a.button {
+            display: inline-block;
+            text-decoration: none;
+            background: rgba(255,255,255,0.25);
+            color: white;
+            padding: 12px 25px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 12px;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        a.button:hover {
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h2>PREDICTION RESULT</h2>
+        <p class="prediction-text">RESULT IS : <b>{{ prediction }}</b></p>
+        <img class="uploaded-image" src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Flower">
+        <br>
+        <a class="button" href="{{ url_for('upload') }}">UPLOAD ANOTHER IMAGE</a>
+        <a class="button" href="{{ url_for('admin_dashboard') }}">LOGOUT</a>
+    </div>
+</body>
+</html>

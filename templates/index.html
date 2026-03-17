@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flower Prediction</title>
+    <style>
+        /* Full-screen background image */
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://cdn.pixabay.com/photo/2024/05/05/07/00/ai-generated-8740344_1280.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* 🌟 GO BACK Button (Top right corner, glowing box) */
+        .back-btn-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(192,192,192,0.8);
+            border-radius: 12px;
+            box-shadow: 0 0 15px silver, 0 0 30px darkgray;
+            cursor: pointer;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-btn-box:hover {
+            transform: scale(1.08);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px white, 0 0 40px silver;
+        }
+
+        .back-btn-text {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px silver;
+        }
+
+        /* Inner container */
+        .inner-container {
+            position: relative;
+            background: url('https://cdn.pixabay.com/photo/2024/05/05/07/00/ai-generated-8740344_1280.jpg') no-repeat center center;
+            background-size: cover;
+            border: 2px solid rgba(192,192,192,0.8);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 400px;
+            max-width: 90%;
+            color: white;
+            box-shadow: 0 0 20px rgba(169,169,169,0.7), 0 0 40px rgba(169,169,169,0.9);
+            animation: glowBox 3s infinite alternate;
+            overflow: hidden;
+        }
+
+        @keyframes glowBox {
+            from { box-shadow: 0 0 15px rgba(169,169,169,0.6), 0 0 30px rgba(169,169,169,0.8); }
+            to { box-shadow: 0 0 30px rgba(192,192,192,1), 0 0 60px rgba(169,169,169,1); }
+        }
+
+        .inner-container::after {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            border-radius: 22px;
+            border: 2px solid rgba(192,192,192,0.8);
+            box-shadow: 0 0 25px rgba(169,169,169,1), 0 0 45px rgba(192,192,192,0.9);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .inner-container * {
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            color: white;
+            text-shadow: 0 0 10px silver, 0 0 20px darkgray, 0 0 40px darkslategray;
+            margin-bottom: 30px;
+            animation: glowText 2.5s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px darkgray, 0 0 20px silver; }
+            to { text-shadow: 0 0 20px silver, 0 0 40px darkgray, 0 0 60px silver; }
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            width: 100%;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            background: rgba(169, 169, 169, 0.25);
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            border: 2px solid rgba(192,192,192,0.7);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgba(192, 192, 192, 0.4);
+            box-shadow: 0 0 20px silver, 0 0 40px darkgray;
+        }
+
+        .flash-message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px black, 0 0 10px silver;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 NEW GO BACK BUTTON -->
+    <div class="back-btn-box" onclick="window.location.href='/user_home'">
+        <span class="back-btn-text">GO BACK</span>
+    </div>
+
+    <div class="inner-container">
+        <h2>UPLOAD THE FLOWER IMAGE</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                   
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+</body>
+</html>

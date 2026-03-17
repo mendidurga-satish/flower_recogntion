@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://www.creativefabrica.com/wp-content/uploads/2023/03/30/Pink-Background-Photo-Flat-Lay-Composition-65750818-1.png') no-repeat center center/cover;
+            position: relative;
+        }
+
+        /* Go Back button */
+        .go-back {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #ddd, 0 0 20px #ccc, 0 0 30px #bbb;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+        }
+        .go-back:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 15px white, 0 0 30px #eee, 0 0 45px #ddd;
+        }
+
+        /* 🔹 Glowing Welcome Message */
+        .welcome-text {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 2px;
+            text-align: center;
+            animation: glowingText 3s infinite alternate;
+        }
+
+        @keyframes glowingText {
+            0% { text-shadow: 0 0 10px darkslategray, 0 0 20px darkorange, 0 0 30px darkpink, 0 0 40px silver; }
+            25% { text-shadow: 0 0 10px darkorange, 0 0 20px darksalmon, 0 0 30px deeppink, 0 0 40px silver; }
+            50% { text-shadow: 0 0 10px silver, 0 0 20px darkslategray, 0 0 30px darkorange, 0 0 40px darkpink; }
+            75% { text-shadow: 0 0 10px deeppink, 0 0 20px darkorange, 0 0 30px darkgray, 0 0 40px silver; }
+            100% { text-shadow: 0 0 10px darkorange, 0 0 20px darkpink, 0 0 30px silver, 0 0 40px white; }
+        }
+
+        .register-container {
+            width: 380px;
+            padding: 30px 25px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6),
+                        0 0 40px rgba(255, 255, 255, 0.5),
+                        0 0 60px rgba(255, 255, 255, 0.4);
+            color: #fff;
+            background-image: url('https://www.creativefabrica.com/wp-content/uploads/2023/03/30/Pink-Background-Photo-Flat-Lay-Composition-65750818-1.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 6px rgba(255, 255, 255, 0.6);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.4);
+        }
+
+        input::placeholder {
+            color: #eee;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            margin: 0 5px;
+            background: rgba(255, 77, 77, 0.8);
+            border: none;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 0, 0, 0.9);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn.cancel {
+            background: rgba(102, 102, 102, 0.8);
+        }
+        .btn.cancel:hover {
+            background: rgba(68, 68, 68, 0.9);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Popup Message */
+        .popup {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            animation: fadeOut 4s forwards;
+            z-index: 999;
+        }
+        .popup.success { background: rgba(0, 200, 0, 0.8); }
+        .popup.danger { background: rgba(200, 0, 0, 0.8); }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔹 Go Back button -->
+    <a href="{{ url_for('go_back_register') }}" class="go-back">GO BACK</a>
+
+    <!-- 🔹 Glowing Welcome Text -->
+    <div class="welcome-text">Welcome to Register Page</div>
+
+    <!-- 🔹 Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <div class="popup {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="register-container">
+        <h2>REGISTRATION</h2>
+        <form action="/register" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" pattern="[0-9]{10}" required>
+            <input type="text" name="locality" placeholder="Locality" required>
+
+            <div class="btn-group">
+                <button type="submit" class="btn">REGISTER</button>
+                <button type="reset" class="btn cancel">CANCEL</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

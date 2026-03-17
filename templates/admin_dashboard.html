@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://img.freepik.com/premium-photo/abstract-floral-design-pastel-colors-prints-postcards-wallpaper_812911-505.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .outer-container {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            width: 900px;
+            height: 500px;
+            color: white;
+            position: relative;
+            box-shadow: 
+                0 0 25px pink,
+                0 0 50px pink,
+                0 0 75px pink,
+                0 0 100px pink; /* Pink glowing border */
+            padding: 40px;
+            background-image: url('https://img.freepik.com/premium-photo/abstract-floral-design-pastel-colors-prints-postcards-wallpaper_812911-505.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: glowBox 3s infinite alternate;
+        }
+
+        @keyframes glowBox {
+            from {
+                box-shadow: 
+                    0 0 20px pink,
+                    0 0 40px pink,
+                    0 0 60px pink;
+            }
+            to {
+                box-shadow: 
+                    0 0 40px pink,
+                    0 0 80px pink,
+                    0 0 120px pink;
+            }
+        }
+
+        .top-buttons {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .top-buttons a {
+            text-decoration: none;
+            color: rgb(2, 117, 98);
+            font-size: 20px;
+            font-weight: 600;
+            text-shadow: 0 0 10px pink, 0 0 20px pink;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .top-buttons a:hover {
+            color: pink;
+            text-shadow: 0 0 15px rgb(219, 192, 255), 0 0 25px pink, 0 0 40px pink;
+        }
+
+        .center-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 
+                0 0 10px pink,
+                0 0 20px pink,
+                0 0 40px pink;
+            animation: glowText 2.5s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 
+                    0 0 10px pink,
+                    0 0 20px pink;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px rgb(39, 4, 240),
+                    0 0 40px rgb(91, 248, 0),
+                    0 0 60px rgb(250, 233, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="outer-container">
+        <div class="top-buttons">
+            <a href="{{ url_for('upload') }}"> RECOGNIZE </a>
+            <a href="{{ url_for('logout') }}">LOGOUT</a>
+        </div>
+        <div class="center-title">FLOWER RECOGNITION USING CNN MODEL</div>
+    </div>
+</body>
+</html>

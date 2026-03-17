@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url("https://a-static.besthdwallpaper.com/anime-girl-watching-the-sunset-view-wallpaper-1152x768-122704_36.jpg") no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      padding-top: 100px;
+    }
+
+    .go-home {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: darkblue;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 10px #001f4d, 0 0 20px #001f4d, 0 0 30px #001f4d;
+      transition: 0.3s;
+    }
+    .go-home:hover {
+      background: navy;
+      box-shadow: 0 0 20px #0040ff, 0 0 40px #0040ff;
+    }
+
+    /* Flash message container */
+    .flash-container {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flash {
+      background: rgba(255,255,255,0.15);
+      color: #00ff00;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-shadow: 0 0 5px #00ff00;
+      box-shadow: 0 0 15px rgba(0,255,0,0.4);
+      animation: fadeInOut 4s forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(-10px); }
+      10%, 90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 40px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 25px;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px red, 0 0 20px orange, 0 0 30px yellow; }
+      50% { text-shadow: 0 0 10px lime, 0 0 20px cyan, 0 0 30px blue; }
+      100% { text-shadow: 0 0 10px purple, 0 0 20px violet, 0 0 30px pink; }
+    }
+
+    .container {
+      width: 95%;
+      max-width: 1000px;
+      min-height: 580px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px 20px 30px 20px;
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 0 30px darkslategray, 0 0 40px silver;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: rgb(9, 202, 250);
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px darkgreen, 0 0 20px darkgoldenrod;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+    }
+    th {
+      background: #333;
+      color: #fff;
+    }
+    tr:hover {
+      background: rgba(0, 191, 255, 0.15);
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-activate { background: green; color: white; }
+    .btn-deactivate { background: orange; color: white; }
+    .btn-delete { background: red; color: white; }
+    .btn-edit { background: blue; color: white; }
+
+    .btn:hover { opacity: 0.85; }
+
+    /* Modal styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="{{ url_for('home') }}" class="go-home">GO BACK HOME</a>
+
+  <div class="flash-container" id="flash-container"></div>
+
+  <div class="page-title">Welcome Admin!</div>
+
+  <div class="container">
+    <div class="title">Registered Users</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Actions</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            {% if user.status == "Active" %}
+              <span style="color: green; font-weight: bold;">Active</span>
+            {% elif user.status == "Inactive" %}
+              <span style="color: orange; font-weight: bold;">Inactive</span>
+            {% elif user.status == "Deleted" %}
+              <span style="color: red; font-weight: bold;">Deleted</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if user.status != "Deleted" %}
+              {% if user.status == "Active" %}
+                <a href="{{ url_for('deactivate_user', user_id=user.id) }}"><button class="btn btn-deactivate">Deactivate</button></a>
+              {% elif user.status == "Inactive" %}
+                <a href="{{ url_for('activate_user', user_id=user.id) }}"><button class="btn btn-activate">Activate</button></a>
+              {% endif %}
+              <a href="{{ url_for('delete_user', user_id=user.id) }}"><button class="btn btn-delete">Delete</button></a>
+              <button class="btn btn-edit" onclick="openModal({{ user.id }}, '{{ user.role }}')">Edit Role</button>
+            {% else %}
+              <em>No actions available</em>
+            {% endif %}
+          </td>
+          <td id="role-{{ user.id }}">{{ user.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div id="roleModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit User Role</h3>
+      <form id="roleForm" method="POST">
+        <select name="role" id="roleSelect">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <br><br>
+        <button type="submit" class="btn btn-activate">Save</button>
+        <button type="button" class="btn btn-delete" onclick="closeModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal(userId, currentRole) {
+      document.getElementById("roleSelect").value = currentRole;
+      document.getElementById("roleForm").setAttribute("data-user-id", userId);
+      document.getElementById("roleModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("roleModal").style.display = "none";
+    }
+
+   document.getElementById("roleForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const userId = this.getAttribute("data-user-id");
+  const formData = new FormData(this);
+
+  const response = await fetch(`/update_role/${userId}`, {
+      method: "POST",
+      body: formData
+  });
+
+  const data = await response.json();
+
+  if (data.status === "success") {
+      document.getElementById(`role-${userId}`).textContent = data.role;
+
+      // FLASH MESSAGE APPEARS TOP-LEFT
+      showFlash(data.message);
+  } else {
+      showFlash("Error updating role.");
+  }
+
+  closeModal();
+});
+
+ 
+
+    function showFlash(message) {
+      const container = document.getElementById("flash-container");
+      const flash = document.createElement("div");
+      flash.classList.add("flash");
+      flash.textContent = message;
+      container.appendChild(flash);
+      setTimeout(() => flash.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
